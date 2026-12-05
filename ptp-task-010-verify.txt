@@ -1,0 +1,12 @@
+Task: internal-wave power Pi_2 = P_2/(rho0 N a^2 U^2) in the beams parallel to (cos phi, -sin phi) from a rectangular cylinder (sides 2a, 2b = 2ra, long sides along (cos phi, sin phi)) translating with velocity U cos(omega t)(cos chi, sin chi) at exactly omega = N sin phi, long-time limit. Inputs r in [0.4, 2.5], phi in [0.2, 0.6], chi in [0, pi]. Tolerance rtol 1e-6, atol 0; 42 test cases.
+
+Model: at gamma = i cot phi the pressure is p = (i omega rho0/2)(W(Z) + W~(Z~)), Z = x - gz, Z~ = x + gz, g = cot phi. The conformal maps of the stretched rectangle become confluent: f' ~ (1 - 1/w^2) exp(-/+ m/(w^2 - 1)), with m the root of i pi I1(m/2)/K1(m/2) = tan(2 phi)/r continuing sqrt(8 tan(2 phi)/(i pi r)). Pi_2 = -(sin phi/(4 g)) * sum over the long side (loop around w~ = 1) and the short side (through 1/w_z) of Im(W~ dW~*). The corner loops (infinite level curves through the essential singularities) are excluded: a far-field Joukowski calculation, which needs no choice of curves, agrees with the value without loops (offset at most 5.5e-4 of the loop contribution's 2.8e-3).
+
+Checks:
+- answerCode.py and answerOnlyCode.py (no Bessel functions, curves found from the corners) agree to 1.3e-8 relative on the 42 tests and 72 box points; slowest call about 4 s single-threaded.
+- Energy balance: P+ + P2 equals the closed-form total power to 2e-11 at 7 inputs; direct rate of work to 3e-13.
+- Range of Pi_2 on the tests: 0.092 to 4.72.
+
+Wrong routes (all 42 cases): total power, half of it, the other family, trapped layer given to this family, collapsed long side, mirrored short side, corner-loop surface split (0.09-0.92 % high): 0 of 42 each; chi -> -chi: 16 of 42.
+
+Check: python3 -c "from answerCode import answer; print(answer(1.0, 0.4, 0.3))"   ->  0.7142613285719426
