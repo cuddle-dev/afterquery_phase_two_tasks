@@ -1,0 +1,21 @@
+Task: 029, "Back-scattered power of an internal wave incident on a fixed parallelogram cylinder in a uniformly stratified fluid". Domain: Fluid Dynamics. rtol = 1e-6, atol = 0 (Answer precision: within 0.0001 % relative); no sub-problems. 23 test cases over 0.4 <= r <= 2.5, 0.2 <= phi <= 0.6, 0.25 <= Q <= 3. The archive holds the eight editor files (statement, template, answer code, answer-only code, derivation, testCases.json, test-case explanation, SUBMIT.txt) and no caches.
+
+Physical model: a plane internal wave of frequency omega = N sin(phi) meets a fixed rigid cylinder of parallelogram cross-section whose two non-vertical faces lie along the other ray family, so they are critical. The motion is the limit of vanishing equal-rate damping, which continues the elliptic solution to gamma = i cot(phi) + 0. In ray coordinates the field is W(x - g z) + Wt(x + g z), built from two Schwarz-Christoffel maps of the exterior. In the limit the prevertices of each critical face merge into an essential singularity with confluent factor exp(-+ m/(w^2 - 1)); m is the root, continued from small rho, of i pi I1(m/2)/K1(m/2) = rho = 2 r tan(phi). The scattered field of the incident family is the principal part of exp(i k ft(wt)) on the unit circle. The back-scattered power is the flux of that field along the up-left bank: the critical face's loop into the essential singularity, the vertical face, and the two beam tails on rays that miss the body. A family + shear layer of zero width lies on each critical face and enters only through the face values. Q eta_b depends on the inputs only through rho and Q cos(phi). The answer code uses Bessel functions for m, an ODE along the bank curves and FFT Laurent coefficients. The answer-only code uses contour quadrature for the map constants, Newton tracing at the nodes and series products. The two share no numerical code.
+
+Checks: the two references agree to 6.5e-10 relative on all 23 cases and on 47 further points of the box. Moving the answer code's internal switching point changes the result by at most 8e-10. An energy balance (power taken from the incident wave against the scattered flux round the body) holds to 1e-12. The outgoing-wave Cauchy test holds to 2e-9. The vertical-plate limit (closed-form Bessel series) is approached as r -> 0. The limit was checked against the exact damped solution (finite-damping Schwarz-Christoffel maps at 60 digits, delta down to 1e-40). Extrapolated in powers of 1/ln(1/delta), the map parameter reaches the root m to 2e-7, and the body constant of the damped solution reaches that of the construction to 4e-9. A separate damped boundary integral solution reproduces those damped body constants to 3.3e-6 or better for 1e-6 <= delta <= 0.1. An independent content review (two passes) was run and its findings were fixed. Local Python 3.14.4 and the Python 3.13.18 sandbox report 0 blocks and 0 warnings. Both references run from the extracted archive with python -I and single-thread settings.
+
+Wrong routes: each coded wrong route fails at least 22 of the 23 cases. Some routes solve a boundary integral equation directly at zero damping, with a free constant and zero net density on each critical face. These are mesh-stable but solve a different limit problem: 0.46 % to 7.0 % off, with both signs. Other misses:
+- dropping the beam tails: 2.7 % to 41 % low;
+- dropping the critical faces (vertical plate): 8.7 % to 96 % low;
+- the forward beam: 28 % to 2400 % high;
+- all of the incident family's scattered power: 130 % to 2500 % high;
+- the total scattered power: 260 % to 5000 % high;
+- wavenumber q instead of q sin(phi): 5.4 % to 950 % off;
+- normalization by 2b: equal only at r = 1;
+- geometric optics, which gives zero.
+Finite-damping calculations converge only in powers of 1/ln(1/delta): at delta = 1e-40 the map parameter is still 8 % from its limit.
+
+Check command: python3 .claude/skills/create-new-task/scripts/gate.py refs tasks/029-biophysics
+Output: Checking /task; Local Python 3.13.18; 0 block(s), 0 warning(s).
+
+Extracted-archive spot check at r = 1, phi = 0.4, Q = 1: answer code 0.46397761854654307, answer-only code 0.4639776183988768.
