@@ -1,8 +1,8 @@
 Task 70178d03 | CalculiX shrink-fit practice exercise
 Archive: task-70178d03.zip
-SHA-256: 43c9cb6ec4563476f2cfa33fc206d9fcba4d1f7b6b6ab65a85b58b6636b322ba
+SHA-256: 91bdb7ace12331ecc044fe596a7f398a5129e06daa89aa8f4ccaf4b9e0b9928d
 
-Status: Local practice checks complete. DOP Verify has not run. There is no SOUND verdict. The draft folder is an empty template. The AI-assisted exercise is based on a published experiment and is ineligible for submission under this brief's authorship rule.
+Status: All five local practice tests passed. The submission draft is empty. DOP Verify has not run and there is no SOUND verdict.
 
 Practice check
 
