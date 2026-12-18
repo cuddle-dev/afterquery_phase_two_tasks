@@ -1,0 +1,35 @@
+Zip: https://raw.githubusercontent.com/cuddle-dev/afterquery_phase_two_tasks/main/hashlist/task-70178d03.zip
+Verify: https://raw.githubusercontent.com/cuddle-dev/afterquery_phase_two_tasks/main/hashlist/task-70178d03-verify.txt
+
+Status: Practice only. Open task-70178d03/practice/README.md to review the study. The task-70178d03/draft/ folder is empty. Do not populate the form from practice/ or submit the study.
+
+Form settings: Open existing task-70178d03 · Simulation with CalculiX — Nonlinear contact, interference fits, autofrettage and buckling · Locked calculix-2.23 · Gmsh 4.15.2 · 4 CPUs · 8 GiB RAM · Offline · 150 steps · 90 minutes
+
+Name
+
+Keep the existing draft title. If a title is required, use the title from the author's original engineering request.
+
+Fields (only after the author supplies the completed task-70178d03/draft/ folder, paste each text file whole)
+
+Brief -> Confirm the CalculiX brief -> Continue
+Sandbox limits -> Keep the locked settings -> Continue
+Prompt <- agent/PROMPT.md (preserve the builder's two opening comments exactly once)
+Files > task/ <- contents of environment/data/task/ (STEP geometry, numerical data as text and analysis guide, preserve relative paths)
+Golden set > Your steps <- references/steps.md
+Golden set > Correct answer <- references/gold.py
+Golden set > Correct answer > Outputs <- /app/answer.txt
+Golden set > Correct answer > Add a file or folder <- /app/fea/ (keep the trailing slash)
+Golden set > Common mistakes > naive_a <- references/naive_a.py (modelling error)
+Golden set > Common mistakes > naive_b <- references/naive_b.py (shortcut)
+Golden set > Scored steps <- checks, weights and expected failures from the author's scoring table and verifier
+Verifier <- verifier/grade.py and verifier/report.py (flat folder, use the supplied environment/grader_kit/report.py)
+
+Spot check
+
+Only task inputs go under /app/data/task/. Keep references, verifier files and private notes out of the model's files. Require one labelled result per line in /app/answer.txt. Keep /app/fea/ at or below 50 MB with input decks and relative includes only. Check that the grader reruns every submitted analysis from writable copies, including the recommended design.
+
+Verify box
+
+Run DOP Verify. Require SOUND, correct answer 1.00, each common mistake above 0 and below 1.00 with exactly its documented failures, and empty output 0.00. Report the actual scores or the first failing check. Local practice scores cannot establish SOUND.
+
+Submit: Hold the current draft. The draft/ folder is empty. The practice/ folder is for study only. The AI-assisted shrink-fit example is ineligible under this brief's authorship rule. Do not upload it, invent missing files or certify authorship for the user. Once the author supplies an eligible original package, confirms ownership and reuse rights, and DOP Verify shows SOUND, use Run -> Run it to submit. Report the resulting task ID and status.

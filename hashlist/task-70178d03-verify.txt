@@ -1,0 +1,41 @@
+Task 70178d03 | CalculiX shrink-fit practice exercise
+Archive: task-70178d03.zip
+SHA-256: 43c9cb6ec4563476f2cfa33fc206d9fcba4d1f7b6b6ab65a85b58b6636b322ba
+
+Status: Local practice checks complete. DOP Verify has not run. There is no SOUND verdict. The draft folder is an empty template. The AI-assisted exercise is based on a published experiment and is ineligible for submission under this brief's authorship rule.
+
+Practice check
+
+Extract the ZIP and open task-70178d03/practice/. The model uses a 31.5 µm diametral interference, two friction settings and successive 40 kN and 80 kN pulls. Under the assumed 2.00 µm criterion, the nearest passing station is 60 mm. Its governing result is 1.204 µm at 80 kN and friction coefficient 0.17. The finer mesh gives 1.206 µm.
+
+The package includes 14 input decks with their matching numerical records. Five local unit tests passed. The command below reran the six base decks in CalculiX 2.23. It checks numeric answers against this prescribed model. It cannot evaluate alternative submitted decks.
+
+python3 -m unittest -v
+python3 check.py solution/answer.txt solution/double-fit.txt solution/capacity-only.txt problem/answer-template.txt
+
+Solving base_mu17_h4
+Solving base_mu17_h2
+Solving base_mu17_h1
+Solving base_mu22_h4
+Solving base_mu22_h2
+Solving base_mu22_h1
+answer.txt  100/100  pressure 10/10  reaction 10/10  motion 40/40  worst 20/20  station 20/20
+double-fit.txt  15/100  pressure 0/10  reaction 10/10  motion 5/40  worst 0/20  station 0/20
+capacity-only.txt  20/100  pressure 10/10  reaction 10/10  motion 0/40  worst 0/20  station 0/20
+answer-template.txt  0/100  pressure 0/10  reaction 0/10  motion 0/40  worst 0/20  station 0/20
+
+Submission folder check
+
+Run python3 check_files.py from task-70178d03/ to check the empty draft/ folder separately.
+
+Missing or invalid — Missing or empty agent/PROMPT.md
+Missing or invalid — Missing or empty references/gold.py
+Missing or invalid — Missing or empty references/steps.md
+Missing or invalid — Missing or empty verifier/grade.py
+Missing or invalid — Missing or empty verifier/report.py
+Missing or invalid — No STEP geometry under environment/data/task/.
+Review — Check for readable numerical data and your analysis guide.
+Review — Fewer than two local naive_* entries. Check Common mistakes in DOP.
+Review — Could not compare report.py with the original grader kit.
+Review — Answer files and deck includes were not checked.
+6 file issues. Engineering results and DOP Verify are unchecked.
